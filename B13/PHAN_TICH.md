@@ -10,7 +10,7 @@
 
 ## 2. Hai giải pháp
 
-Giải pháp 1 (duyệt từng khung): với mỗi giờ bắt đầu từ 0 đến n-k, cộng lại cả k giờ của khung đó rồi so với tổng lớn nhất hiện có
+GP1: với mỗi giờ bắt đầu từ 0 đến n-k, cộng lại cả k giờ của khung đó rồi so với tổng lớn nhất hiện có
 
 v1(trips, k):
     nếu k <= 0 hoặc k > n: trả None
@@ -21,7 +21,7 @@ v1(trips, k):
     trả (start, best)
 
 
-Giải pháp 2 (cửa sổ trượt): hai khung liền nhau chỉ khác một giờ. Khi trượt sang phải, tổng mới = tổng cũ + giờ mới vào - giờ cũ rời đi, nên không cần cộng lại cả k giờ.
+GP2: hai khung liền nhau chỉ khác một giờ. Khi trượt sang phải, tổng mới = tổng cũ + giờ mới vào - giờ cũ rời đi, nên không cần cộng lại cả k giờ.
 
 v2(trips, k):
     nếu k <= 0 hoặc k > n: trả None
@@ -30,9 +30,6 @@ v2(trips, k):
         tổng = tổng + trips[e] - trips[e-k]
         nếu tổng > best: best = tổng, start = e-k+1
     trả (start, best)
-
-
-Cả hai dùng so sánh chặt >, nên khi hai khung bằng tổng thì giữ khung sớm hơn, đúng đề.
 
 ## 3. So sánh
 
@@ -46,9 +43,6 @@ Cả hai dùng so sánh chặt >, nên khi hai khung bằng tổng thì giữ kh
 Dữ liệu lớn nhất của đề: 175.200 giờ (20 năm), k = 1.000. v1 cần khoảng 175.200 × 1.000 ≈ 175 triệu phép cộng, v2 chỉ khoảng 175.200 bước. Giải pháp được chọn cho window_message là v2, vì n lớn và k lớn.
 
 ## 4. Số đo
-
-Máy đo: Python 3.13, máy chủ đám mây (Linux); máy bạn sẽ cho số khác. Mỗi số là trung bình 3 lần chạy (ms).
-
 n = 20.000, k thay đổi:
 
 | k | v1 (ms) | v2 (ms) |
@@ -65,7 +59,7 @@ k = 200, n thay đổi:
 | 40.000 | 51,5 (x1,5) | 2,37 (x2,1) |
 | 80.000 | 108,4 (x2,1) | 5,70 (x2,4) |
 
-Nhận xét: v2 nhanh hơn v1 khoảng 20 đến 30 lần ở các cỡ trên, và tăng gần tuyến tính theo n. Phần v1 tăng không gấp đôi đều như lý thuyết vì sum trên list con chạy bằng C, rất nhanh với k nhỏ, nên các số đo lúc này còn nhiễu; kết luận về Big-O dựa vào số phép cộng (n·k so với n) chắc hơn dựa vào một lần đo.
+Nhận xét: v2 nhanh hơn v1 khoảng 20 đến 30 lần ở các cỡ trên, và tăng gần tuyến tính theo n. Phần v1 tăng không gấp đôi đều như lý thuyết vì sum trên list con chạy bằng C, rất nhanh với k nhỏ, nên các số đo lúc này còn nhiễu; kết luận về Big-O dựa vào số phép cộng (n·k so với n) chắc hơn dựa vào một lần đo
 
 ## 5. Bộ dữ liệu thử
 
@@ -78,4 +72,4 @@ Nhận xét: v2 nhanh hơn v1 khoảng 20 đến 30 lần ở các cỡ trên, v
 | DAY[:2], k = 3; DAY, k = 0 và -1; [], k = 1 | None | Đúng |
 | DAY, k = 24 | Bắt đầu ở giờ 0 | Đúng |
 | 200 danh sách ngẫu nhiên, k từ -1 đến 16 | v1 và v2 cho cùng kết quả | Đúng |
-| 175.200 giờ, k = 1.000 | Xong trong dưới 2 giây | Đúng (7/7 test đạt) |
+| 175.200 giờ, k = 1.000 | Xong trong dưới 2 giây | Đúng|
